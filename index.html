@@ -101,6 +101,7 @@
   .keep{margin:36px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:15px}
   .keep b{color:var(--paper);font-weight:600}
   /* full screen */
+  html:has(dialog[open]){overflow:hidden}
   dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--deep);color:var(--paper)}
   dialog::backdrop{background:var(--deep)}
   .bar{position:absolute;inset:0 0 auto 0;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(7,14,26,.92),rgba(7,14,26,.6))}
@@ -394,7 +395,10 @@ $("again3").addEventListener("click", leave);
 
 function draw(files){
   const body = $("f-body"); body.replaceChildren();
-  const pics = files.filter(f => f.rendering), papers = files.filter(f => !f.rendering);
+  const pics = files.filter(f => f.rendering), base = f => f.name.replace(/\s*-?\s*signed$/i, "").trim().toLowerCase() + "|" + f.group;
+  const signedOnes = new Set(files.filter(f => /signed$/i.test(f.name)).map(base));
+  /* once a paper is signed, the unsigned copy only confuses */
+  const papers = files.filter(f => !f.rendering && (/signed$/i.test(f.name) || !signedOnes.has(base(f))));
   if (!files.length) body.append(el("p", "lede", "Nothing has been added yet. Call or email us and we will send what you need."));
   if (pics.length) {
     const sec = el("section", "sec"), top = el("div", "sec-top"), grid = el("div", "shots"), views = ["day","dusk","night"].filter(v => pics.some(p => p.group === v));
