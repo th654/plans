@@ -67,6 +67,52 @@
   .preview-flag{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:50;font:500 11px/1 var(--mono);letter-spacing:.08em;background:var(--amber);color:#1b1405;padding:8px 10px;border-radius:999px}
   @media (prefers-reduced-motion:reduce){.hero img.bg,.rise{animation:none;transform:none}}
 
+  /* The files */
+  #files{display:none}#files.show{display:block}
+  body.viewing main{max-width:1080px}
+  body.viewing .hero{min-height:clamp(250px,34svh,340px)}
+  body.viewing .hero-copy{max-width:1080px}
+  body.viewing .hero .eyebrow,body.viewing .hero .lead{display:none}
+  body.viewing .hero h1{font-size:clamp(34px,8vw,56px);margin:0}
+  .files-head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin:0 0 4px}
+  .sec{margin:34px 0 0}
+  .sec-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+  .sec-top h2{margin:0}
+  .views{display:inline-flex;gap:4px;padding:4px;background:var(--deep);border:1px solid var(--line);border-radius:999px}
+  .views button{border:0;background:none;border-radius:999px;padding:9px 18px;min-height:40px;font-weight:600;font-size:14.5px;color:var(--muted);cursor:pointer}
+  .views button[aria-pressed=true]{background:var(--panel);color:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+  .shots{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+  @media (min-width:700px){.shots{grid-template-columns:repeat(4,1fr);gap:12px}.shots button:first-child{grid-column:span 2;grid-row:span 2}}
+  @media (max-width:699px){.shots button:first-child{grid-column:1/-1}}
+  .shots button{border:0;padding:0;background:var(--panel);border-radius:12px;overflow:hidden;cursor:zoom-in;aspect-ratio:16/10;position:relative}
+  .shots img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+  .shots img.in{opacity:1}
+  .papers{display:grid;gap:10px}
+  @media (min-width:700px){.papers{grid-template-columns:1fr 1fr;gap:12px}}
+  .paper{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .paper .open{display:block;min-width:0;text-align:left;background:none;border:0;padding:15px 8px 15px 18px;color:var(--paper);text-decoration:none;cursor:pointer}
+  .paper .open:hover b{color:var(--glow)}
+  .paper b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+  .paper small{color:var(--muted);font-size:13.5px}
+  .paper small i{font-style:normal;color:var(--amber);font-weight:600}
+  .paper .save{display:grid;place-items:center;width:48px;height:48px;margin-right:6px;color:var(--glow);border-radius:999px}
+  .skel{border-radius:14px;height:190px;background:linear-gradient(100deg,var(--panel) 40%,#1a2c48 50%,var(--panel) 60%);background-size:220% 100%;animation:sk 1.4s linear infinite;margin-top:22px}
+  @keyframes sk{to{background-position:-120% 0}}
+  .keep{margin:36px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:15px}
+  .keep b{color:var(--paper);font-weight:600}
+  /* full screen */
+  dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--deep);color:var(--paper)}
+  dialog::backdrop{background:var(--deep)}
+  .bar{position:absolute;inset:0 0 auto 0;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(7,14,26,.92),rgba(7,14,26,.6))}
+  .bar span{flex:1;min-width:0;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;border:0;background:rgba(18,32,54,.85);color:var(--paper);cursor:pointer;text-decoration:none;flex:none}
+  #shot img{width:100%;height:100%;object-fit:contain}
+  #shot .nav{position:absolute;top:50%;margin-top:-23px;z-index:2}
+  #shot .prev{left:12px}#shot .next{right:12px}
+  @media (hover:none) and (max-width:699px){#shot .nav{top:auto;bottom:calc(22px + env(safe-area-inset-bottom,0px))}}
+  #doc iframe{position:absolute;inset:64px 0 0 0;width:100%;height:calc(100% - 64px);border:0;background:#fff}
+  @media (prefers-reduced-motion:reduce){.skel{animation:none}.shots img{transition:none}}
+
   /* What lives in the folder */
   .contents{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px;padding:0;list-style:none}
   .contents li{font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--glow);border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--deep)}
@@ -85,8 +131,8 @@
 
   /* Results */
   .result{display:none}.result.show{display:block;animation:rise .5s ease both}
-  .result .addr{font:560 clamp(30px,8.5vw,44px)/1.05 var(--display);letter-spacing:-.015em;color:var(--paper);margin:4px 0 22px;text-wrap:balance}
-  .result .addr::after{content:"";display:block;width:56px;height:2px;margin-top:16px;background:linear-gradient(90deg,var(--glow),var(--amber))}
+  .result .addr,#files .addr{font:560 clamp(30px,8.5vw,44px)/1.05 var(--display);letter-spacing:-.015em;color:var(--paper);margin:4px 0 22px;text-wrap:balance}
+  .result .addr::after,#files .addr::after{content:"";display:block;width:56px;height:2px;margin-top:16px;background:linear-gradient(90deg,var(--glow),var(--amber))}
   .result a.primary{margin:0 0 18px}
 </style>
 </head>
@@ -98,24 +144,24 @@
   <div class="hero-copy">
     <p class="eyebrow rise">Project documents</p>
     <h1 class="rise d2">Your project <em>plans.</em></h1>
-    <p class="lead rise d3">Final plans, engineering, permits, and documents for your project, kept current in one folder.</p>
+    <p class="lead rise d3">Renderings, final plans, and signed documents for your project, kept current in one place.</p>
   </div>
 </header>
 
 <main>
   <div id="lookup">
-    <ul class="contents" aria-label="What is in your folder">
-      <li>Plans</li><li>Engineering</li><li>Permits</li><li>Manuals</li>
+    <ul class="contents" aria-label="What you will find">
+      <li>Renderings</li><li>Plans</li><li>Documents</li>
     </ul>
 
-    <div class="tabs" role="tablist" aria-label="How to find your folder">
+    <div class="tabs" role="tablist" aria-label="How to find your plans">
       <button type="button" role="tab" data-go="p-number" aria-selected="true">Client no.</button>
       <button type="button" role="tab" data-go="p-address" aria-selected="false">Address</button>
       <button type="button" role="tab" data-go="p-email" aria-selected="false">Email</button>
     </div>
 
     <section class="panel show" id="p-number">
-      <h2>Open your folder</h2>
+      <h2>Open your plans</h2>
       <p class="lede">Your client number is printed on your signed proposal next to "Est ID".</p>
       <form id="f-number" novalidate>
         <div class="field">
@@ -187,6 +233,12 @@
     <p class="switch"><button class="link" type="button" id="again">Look up a different project</button></p>
   </section>
 
+  <section id="files" aria-live="polite">
+    <div class="files-head"><p class="eyebrow" style="margin:0">Your project</p><button class="link" type="button" id="again3">Look up a different project</button></div>
+    <div class="addr" id="f-addr"></div>
+    <div id="f-body"></div>
+  </section>
+
   <section class="result" id="r-emailed" aria-live="polite">
     <p class="eyebrow">Sent</p>
     <h2 style="margin-top:0">Check your inbox</h2>
@@ -201,9 +253,24 @@
   </div>
 </main>
 
+<dialog id="shot" aria-label="Rendering">
+  <div class="bar"><span id="shot-n"></span>
+    <a class="icon" id="shot-dl" aria-label="Download this picture"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a>
+    <button class="icon" type="button" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button class="icon nav prev" type="button" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="shot-i" alt="">
+  <button class="icon nav next" type="button" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+<dialog id="doc" aria-label="Document">
+  <div class="bar"><span id="doc-n"></span>
+    <a class="icon" id="doc-dl" aria-label="Download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a>
+    <button class="icon" type="button" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+</dialog>
+
 <script>
 /* Canvas answers. The first backend is only used when Canvas cannot be reached. */
 const CANVAS = "https://impartial-cassowary-928.convex.site/plans/lookup";
+const FILES = "https://impartial-cassowary-928.convex.site/plans/files";
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyDD2dc1Exl3mVRrIvMbs1PsHwayncE1AHd2jB8eScDUZbNHHoH-Z6tknM10yAI-wR4sw/exec";
 /* Only the live site sends requests. Anywhere else (previews) the lookup is simulated. */
 const LIVE = /(^|\.)cpoolworks\.com$|github\.io$/.test(location.hostname);
@@ -247,6 +314,7 @@ async function post(body, btn){
   finally { btn.disabled = false; btn.textContent = t; }
 }
 function found(out){
+  if (out.key) { history.replaceState(null, "", "#k=" + out.key); openFiles(out.key, out.street || out.lastName); return; }
   $("r-addr").textContent = out.street || out.lastName;
   $("r-link").href = out.url;
   $("lookup").style.display = "none"; show("r-found", true);
@@ -285,6 +353,116 @@ $("f-email").addEventListener("submit", async e => {
   $("lookup").style.display = "none"; show("r-emailed", true);
   window.scrollTo({top:0, behavior:"smooth"});
 });
+
+/* ---- the files ---- */
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const mb = n => n >= 1048576 ? Math.round(n / 1048576) + " MB" : n ? Math.max(1, Math.round(n / 1024)) + " KB" : "";
+const dl = u => u + "&dl=1";
+const DOWN = $("doc-dl").innerHTML;
+let shots = [], at = 0, asked = 0;
+
+function openFiles(key, street){
+  document.body.classList.add("viewing");
+  $("lookup").style.display = "none"; show("r-found", false); show("r-emailed", false); show("files", true);
+  $("f-addr").textContent = street || "";
+  $("f-body").replaceChildren(el("div", "skel"), el("div", "skel"));
+  window.scrollTo({ top:0 });
+  loadFiles(key);
+}
+async function loadFiles(key){
+  const mine = ++asked;
+  let out = null;
+  try {
+    const res = await fetch(FILES, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ key }) });
+    out = await res.json();
+  } catch (e) { /* said below */ }
+  if (mine !== asked) return;
+  if (out && out.gone) { leave(); show("e-net", true); $("e-net").textContent = "That link is not one of ours. Look up your project below."; return; }
+  if (!out || !out.ok) {
+    const p = el("p", "lede", "Your files did not load. "), b = el("button", "link", "Try again");
+    b.type = "button"; b.onclick = () => { $("f-body").replaceChildren(el("div", "skel")); loadFiles(key); };
+    p.append(b); $("f-body").replaceChildren(p); return;
+  }
+  if (out.street) { $("f-addr").textContent = out.street; document.title = out.street + " | Contemporary Pool Works"; }
+  draw(out.files);
+}
+function leave(){
+  asked++; document.body.classList.remove("viewing"); show("files", false); $("lookup").style.display = "";
+  history.replaceState(null, "", location.pathname + location.search); document.title = "Your Project Plans | Contemporary Pool Works";
+}
+$("again3").addEventListener("click", leave);
+
+function draw(files){
+  const body = $("f-body"); body.replaceChildren();
+  const pics = files.filter(f => f.rendering), papers = files.filter(f => !f.rendering);
+  if (!files.length) body.append(el("p", "lede", "Nothing has been added yet. Call or email us and we will send what you need."));
+  if (pics.length) {
+    const sec = el("section", "sec"), top = el("div", "sec-top"), grid = el("div", "shots"), views = ["day","dusk","night"].filter(v => pics.some(p => p.group === v));
+    top.append(el("h2", "", "Renderings"));
+    const paint = v => {
+      const list = pics.filter(p => p.group === v);
+      grid.replaceChildren(...list.map((p, i) => {
+        const b = el("button"), im = el("img"); b.type = "button"; b.setAttribute("aria-label", "Open rendering " + (i + 1) + " of " + list.length);
+        im.alt = ""; im.loading = i < 5 ? "eager" : "lazy"; im.onload = () => im.classList.add("in"); im.src = i ? p.thumb : p.large;
+        b.append(im); b.onclick = () => { shots = list.map(x => ({ ...x, view: v })); go(i); $("shot").showModal(); }; return b;
+      }));
+    };
+    if (views.length > 1) {
+      const seg = el("div", "views");
+      views.forEach(v => { const b = el("button", "", v[0].toUpperCase() + v.slice(1)); b.type = "button"; b.setAttribute("aria-pressed", v === views[0]);
+        b.onclick = () => { seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); paint(v); }; seg.append(b); });
+      top.append(seg);
+    }
+    paint(views[0]); sec.append(top, grid); body.append(sec);
+  }
+  const NAMES = { "2d plans":"Plans", "proposal":"Proposal and change orders", "":"Documents" }, RANK = ["Plans", "Proposal and change orders"];
+  const groups = new Map();
+  papers.forEach(f => { const n = NAMES[(f.group || "").toLowerCase()] || f.group; groups.has(n) ? groups.get(n).push(f) : groups.set(n, [f]); });
+  [...groups.keys()].sort((a, b) => (RANK.indexOf(a) + 1 || 9) - (RANK.indexOf(b) + 1 || 9) || a.localeCompare(b)).forEach(n => {
+    const sec = el("section", "sec"), top = el("div", "sec-top"), list = el("div", "papers"); top.append(el("h2", "", n));
+    groups.get(n).forEach(f => {
+      const signed = /\s*-?\s*signed$/i.test(f.name), name = f.name.replace(/\s*-?\s*signed$/i, "").replace(/^CPW-\s*/i, "").replace(/^CO\s*#/i, "Change order #");
+      const row = el("div", "paper"), a = el("a", "open"), small = el("small"), save = el("a", "save");
+      a.href = f.url; a.target = "_blank"; a.rel = "noopener"; a.append(el("b", "", name));
+      if (signed) small.append(el("i", "", "Signed"));
+      const about = [f.kind === "pdf" ? "PDF" : f.kind === "video" ? "Video" : f.kind === "image" ? "Picture" : "File", mb(f.size)].filter(Boolean).join(", ");
+      small.append((signed ? "  " : "") + about); a.append(small);
+      save.href = dl(f.url); save.setAttribute("aria-label", "Download " + name); save.innerHTML = DOWN;
+      a.addEventListener("click", e => {
+        if (e.metaKey || e.ctrlKey) return;
+        if (f.kind === "image") { e.preventDefault(); shots = [{ ...f, view:"", title:name }]; go(0); $("shot").showModal(); }
+        /* phones show only page 1 of a PDF inside a page, so there it opens in its own tab */
+        else if (f.kind === "pdf" && matchMedia("(hover:hover) and (min-width:900px)").matches) {
+          e.preventDefault(); $("doc-n").textContent = name; $("doc-dl").href = dl(f.url);
+          const fr = el("iframe"); fr.src = f.url; fr.title = name; $("doc").append(fr); $("doc").showModal();
+        }
+      });
+      row.append(a, save); list.append(row);
+    });
+    sec.append(top, list); body.append(sec);
+  });
+  const keep = el("p", "keep"); keep.append(el("b", "", "Save this page. "), "It is private to your project and always shows the current set. Anyone you give the link to can see these files."); body.append(keep);
+}
+function go(i){
+  at = (i + shots.length) % shots.length; const s = shots[at], im = $("shot-i");
+  im.src = s.thumb; const big = new Image(); big.onload = () => { if (shots[at] === s) im.src = s.large; }; big.src = s.large;
+  im.alt = s.view ? s.view + " rendering " + (at + 1) : s.title || "";
+  $("shot-n").textContent = s.view ? s.view[0].toUpperCase() + s.view.slice(1) + ", " + (at + 1) + " of " + shots.length : s.title || "";
+  $("shot-dl").href = dl(s.url);
+  document.querySelectorAll("#shot .nav").forEach(b => b.hidden = shots.length < 2);
+  if (shots.length > 1) new Image().src = shots[(at + 1) % shots.length].large;
+}
+document.querySelector("#shot .prev").onclick = () => go(at - 1);
+document.querySelector("#shot .next").onclick = () => go(at + 1);
+$("shot").addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(at - 1); if (e.key === "ArrowRight") go(at + 1); });
+let x0 = null;
+$("shot").addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive:true });
+$("shot").addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50 && shots.length > 1) go(at + (d < 0 ? 1 : -1)); });
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+$("doc").addEventListener("close", () => $("doc").querySelectorAll("iframe").forEach(f => f.remove()));
+
+const fromHash = () => { const k = /^#k=([A-Za-z0-9]{20,40})$/.exec(location.hash); if (k) openFiles(k[1]); };
+addEventListener("hashchange", fromHash); fromHash();
 
 if (!LIVE) { const f = document.createElement("div"); f.className = "preview-flag"; f.textContent = "PREVIEW, NOTHING IS SENT"; document.body.appendChild(f); }
 </script>
