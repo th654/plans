@@ -202,6 +202,8 @@
 </main>
 
 <script>
+/* Canvas answers. The first backend is only used when Canvas cannot be reached. */
+const CANVAS = "https://impartial-cassowary-928.convex.site/plans/lookup";
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyDD2dc1Exl3mVRrIvMbs1PsHwayncE1AHd2jB8eScDUZbNHHoH-Z6tknM10yAI-wR4sw/exec";
 /* Only the live site sends requests. Anywhere else (previews) the lookup is simulated. */
 const LIVE = /(^|\.)cpoolworks\.com$|github\.io$/.test(location.hostname);
@@ -228,13 +230,18 @@ async function post(body, btn){
     window.__lastPayload = payload;
     let out;
     if (LIVE) {
-      const res = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-      out = await res.json();
+      for (const url of [CANVAS, ENDPOINT]) {
+        try {
+          const res = await fetch(url, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+          out = await res.json();
+          if (out && out.ok) break;
+        } catch (e) { if (url === ENDPOINT) throw e; }
+      }
     } else {
       await new Promise(r => setTimeout(r, 600));
       out = body.method === "email" ? { ok:true } : { ok:true, found:true, street:"113 Mossback Trail", lastName:body.lastName, url:"#" };
     }
-    if (!out.ok) throw new Error(out.error || "error");
+    if (!out || !out.ok) throw new Error(out.error || "error");
     return out;
   } catch(e){ show("e-net", true); return null; }
   finally { btn.disabled = false; btn.textContent = t; }
